@@ -312,24 +312,8 @@ def render_frame(t):
         if a > 0.01:
             draw_centered(d, ["Письмо от будущего", "братика или сестрёнки"], font_title, 150, a)
     else:
-        a = fade_factor(local, s["dur"], fade_in_at=0.25, fade_in_len=0.6, fade_out_len=0.7)
-        if idx == 4:
-            # label fades away before the final message appears
-            out_at = s["voice_end"] - s["start"] + 0.3
-            if local > out_at:
-                a *= max(0.0, 1 - (local - out_at) / 0.6)
-        if a > 0.01:
-            lines = wrap_text(d, "Письмо от будущего братика или сестрёнки", font_label, W - 240)
-            tw = max(d.textlength(ln, font=font_label) for ln in lines)
-            lh = (font_label.size + 10) * len(lines)
-            d.rounded_rectangle([(W - tw) / 2 - 22, 30 - lh / 2 - 10, (W + tw) / 2 + 22, 30 + lh / 2 + 10],
-                                radius=20, fill=(255, 250, 240, int(185 * a)),
-                                outline=(255, 255, 255, int(150 * a)), width=2)
-            y = 30 - lh / 2
-            for ln in lines:
-                w = d.textlength(ln, font=font_label)
-                d.text(((W - w) / 2, y), ln, font=font_label, fill=(120, 70, 38, int(255 * a)))
-                y += font_label.size + 10
+        # No repeated header on scenes 2-5: the title lives only on the first scene.
+        pass
 
     # subtitle pill (appears with the voice)
     sub_rel = s["pre"] - 0.25
@@ -369,7 +353,7 @@ def render_frame(t):
 
 
 # ---------------------------------------------------------------- encode
-out_path = os.path.join(BASE, "Pismo_ot_buduschego_malysha.mp4")
+out_path = os.path.join(BASE, "Pismo_ot_buduschego_malysha_v2.mp4")
 cmd = [
     FFMPEG, "-y",
     "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
